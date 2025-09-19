@@ -1,0 +1,48 @@
+
+{% extends 'payroll/base.html' %}
+{% load static %}
+
+
+{% block title %}Attendance - Payroll System{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Record Attendance</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="id_employee">Employee</label>
+        {{ form.employee }}
+    </div>
+    <div class="mb-3">
+        <label for="id_date">Date</label>
+        {{ form.date }}
+    </div>
+    <div class="mb-3">
+        <label for="id_status">Status</label>
+        {{ form.status }}
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<!-- Custom JS if needed -->
+{% endblock %}

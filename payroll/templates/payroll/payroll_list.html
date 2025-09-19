@@ -1,0 +1,62 @@
+{% extends 'payroll/base.html' %}
+{% load static %}
+
+{% block title %}Payroll List{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/payroll.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Payroll Records</h2>
+
+    {% if payroll %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Employee</th>
+                        <th>Month</th>
+                        <th>Total Days</th>
+                        <th>Present Days</th>
+                        <th>Absent Days</th>
+                        <th>Gross Salary (₹)</th>
+                        <th>Deductions (₹)</th>
+                        <th>Net Salary (₹)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in payroll %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ p.employee.user.username }}</td>
+                        <td>{{ p.month|date:"d F Y" }}</td>
+                        <td>{{ p.total_days }}</td>
+                        <td>{{ p.present_days }}</td>
+                        <td>{{ p.absent_days }}</td>
+                        <td>{{ p.gross_salary|floatformat:2 }}</td>
+                        <td>{{ p.deductions|floatformat:2 }}</td>
+                        <td>{{ p.net_salary|floatformat:2 }}</td>
+                        <td>
+                            <a href="{% url 'payroll_detail' p.id %}" class="btn btn-sm btn-info">View</a>
+                            <a href="{% url 'payroll_edit' p.id %}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{% url 'payroll_delete' p.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                             <a href="{% url 'payroll_pdf' p.id %}" class="btn btn-sm btn-primary">Download PDF</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">No payroll records available.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+
+{% endblock %}

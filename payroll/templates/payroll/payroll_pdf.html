@@ -1,0 +1,47 @@
+{%load static%}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll PDF</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 5px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2>Payroll Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Employee</th>
+                <th>Month</th>
+                <th>Total Days</th>
+                <th>Present Days</th>
+                <th>Absent Days</th>
+                <th>Gross Salary</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payroll %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ p.employee.user.username }}</td>
+                <td>{{ p.month|date:"d F Y" }}</td>
+                <td>{{ p.total_days }}</td>
+                <td>{{ p.present_days }}</td>
+                <td>{{ p.absent_days }}</td>
+                <td>{{ p.gross_salary }}</td>
+                <td>{{ p.deductions }}</td>
+                <td>{{ p.net_salary }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

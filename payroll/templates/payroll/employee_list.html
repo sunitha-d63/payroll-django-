@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Employees{% endblock %}
+{% block content %}
+<h2>Employees</h2>
+<a href="{% url 'add_employee' %}" class="btn btn-primary mb-3">Add Employee</a>
+<table class="table table-bordered">
+  <tr>
+    <th>Username</th>
+    <th>Designation</th>
+    <th>Department</th>
+    <th>Basic Salary</th>
+  </tr>
+  {% for emp in employees %}
+  <tr>
+    <td>{{ emp.user.username }}</td>
+    <td>{{ emp.designation }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.basic_salary }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

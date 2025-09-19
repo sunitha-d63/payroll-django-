@@ -1,0 +1,140 @@
+/* === General Body & Fonts === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* === Navbar === */
+.navbar {
+    background: linear-gradient(90deg, #4a90e2, #007bff);
+}
+
+.navbar .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: #ffd700 !important;
+}
+
+/* === Buttons === */
+.btn-primary {
+    background: linear-gradient(to right, #4a90e2, #007bff);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #0056b3, #004085);
+}
+
+/* Success and error messages */
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+/* === Cards === */
+.card {
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+}
+
+/* Card headers with gradient */
+.card-header {
+    background: linear-gradient(to right, #4a90e2, #007bff);
+    color: #fff;
+    font-weight: 600;
+    border-bottom: none;
+}
+
+/* === Forms === */
+input.form-control, select.form-select, textarea.form-control {
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+}
+
+.invalid-feedback {
+    display: block;
+    font-size: 0.875rem;
+}
+
+/* === Tables === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+table th {
+    background-color: #007bff;
+    color: #fff;
+}
+
+table tr:hover {
+    background-color: #e9f5ff;
+}
+
+/* === Footer === */
+footer {
+    background-color: #f1f1f1;
+    font-size: 0.875rem;
+    color: #555;
+}
+
+/* === Alerts & Messages === */
+.alert {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+}
+
+/* === Utility classes === */
+.mt-3 { margin-top: 1rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.p-2 { padding: 0.5rem !important; }
+.p-3 { padding: 1rem !important; }
+
+/* Gradient background for sections */
+.section-gradient {
+    background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    padding: 2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+/* Highlight buttons */
+.btn-success {
+    background: linear-gradient(to right, #28a745, #218838);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(to right, #1e7e34, #145214);
+}

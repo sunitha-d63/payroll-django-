@@ -1,0 +1,16 @@
+{% extends 'payroll/base.html' %}
+{% block title %}Payroll Home{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>Welcome to Employee Payroll System</h2>
+    <p>Total Employees: {{ employees.count }}</p>
+    <ul>
+        {% for emp in employees %}
+        <li>{{ emp.user.username }} - {{ emp.designation }} - {{ emp.department }}</li>
+        {% empty %}
+        <li>No employees added yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
